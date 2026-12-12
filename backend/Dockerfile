@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.15.1-slim-bookworm AS base
+FROM python:3.15.3-slim-trixie AS base
 
 # Prevent Python from writing .pyc files and enable unbuffered output
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -8,9 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # Install minimal OS dependencies for Pillow and OpenCV headless.
 # Upgrade first so Debian security patches (openssl, perl, etc.) land.
+# Debian 13 (trixie) renamed libglib2.0-0 to libglib2.0-0t64 (64-bit time_t).
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
-    libglib2.0-0 \
+    libglib2.0-0t64 \
     libgl1 \
     libheif1 \
     libde265-0 \
