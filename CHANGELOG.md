@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) conventi
 
 ## [Unreleased]
 
+### Security
+- Backend image moves to `python:3.15.3-slim-trixie` (Debian 13; bookworm is past regular security support). Backend pins move to the newest releases that ship Python 3.15 wheels: pydantic 2.14.4 (pydantic-core 2.50.5), fastapi 0.168.0, uvicorn 0.56.0, anthropic 2.20.0, python-multipart 0.0.34, pillow-heif 1.9.0, opencv-python-headless 5.1.0.95, slowapi 0.1.10. The old pydantic 2.10.5 had no 3.15 wheel, so the image build tried to compile pydantic-core with Rust and failed. Backend tests now also run on Python 3.15.
+
 ### Changed
 - Sulfite citation follows beverage type: wine `27 CFR 4.32(e)`, distilled spirits `27 CFR 5.63(c)(7)`, malt beverages `27 CFR 7.63(b)(3)`. Missing sulfite is still `needs_verification` for wine only; beer and spirits auto-pass. The backend sulfite message says "this product" and does not embed a CFR cite; CSV Comments append the type-specific Part once. Type-size still picks the most severe completed measurement; `cannot_measure` never outranks a completed result.
 - Type-size: container-geometry estimates below 27 CFR 16.22 become `needs_verification`. A hard type-size fail still requires a calibrated scale-marker measurement.
